@@ -19,9 +19,38 @@
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/theme-modes.css">
 <link rel="stylesheet" href="css/animations.css">\n<link rel="stylesheet" href="css/vehicle-options.css">
+
+<style>
+  .splash-screen{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 30%,#fff 0%,#f3faff 58%,#e8f5ff 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+  .splash-screen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+  .splash-content{width:min(100%,440px);display:flex;flex-direction:column;align-items:center;text-align:center}
+  .splash-logo{display:block;width:min(72vw,310px);height:auto;max-height:42vh;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(7,54,109,.10));animation:splash-logo-in .8s cubic-bezier(.2,.8,.2,1) both}
+  .splash-greeting{margin:18px 0 4px;color:#08a99e;font-family:Inter, sans-serif;font-size:clamp(14px,3.8vw,17px);font-weight:700;letter-spacing:.03em}
+  .splash-title{margin:0;color:#07366d;font-family:Montserrat,Inter,sans-serif;font-size:clamp(23px,6vw,32px);font-weight:900;letter-spacing:.055em}
+  .splash-message{margin:10px 0 22px;color:#31516f;font-family:Inter,sans-serif;font-size:14px;line-height:1.6;max-width:330px}
+  .splash-loader{width:min(68vw,230px);height:5px;overflow:hidden;border-radius:99px;background:#d8eaf5}
+  .splash-loader span{display:block;width:42%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#0878d1,#08bfae);animation:splash-loading 1.25s ease-in-out infinite}
+  .splash-loading-text{margin:10px 0 0;color:#638099;font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em}
+  @keyframes splash-loading{0%{transform:translateX(-110%)}100%{transform:translateX(350%)}}
+  @keyframes splash-logo-in{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @media(prefers-reduced-motion:reduce){.splash-screen,.splash-logo{animation:none;transition:none}.splash-loader span{animation:none;width:100%}}
+</style>
+
 </head>
 
 <body>
+
+<!-- TELA INICIAL / SPLASH CABO VIAGENS -->
+<div class="splash-screen" id="splashScreen" role="status" aria-live="polite" aria-label="Carregando Cabo Viagens">
+  <div class="splash-content">
+    <img class="splash-logo" src="icons/cabo-viagens-logo.png" alt="CABO VIAGENS — mobilidade e transporte">
+    <p class="splash-greeting">Olá! Seja bem-vindo.</p>
+    <h1 class="splash-title">CABO VIAGENS</h1>
+    <p class="splash-message">Seu caminho começa aqui.<br>Conforto, segurança e praticidade para chegar ao seu destino.</p>
+    <div class="splash-loader" aria-hidden="true"><span></span></div>
+    <p class="splash-loading-text">Preparando sua experiência...</p>
+  </div>
+</div>
 
 <!-- =====================================================
      CABEÇALHO CABO VIAGENS
@@ -807,6 +836,18 @@ const numeroAtendimento = "5581989823239";
 </script>
 
 <script src="js/theme-toggle.js" defer></script>
+<script>
+(() => {
+  const splash = document.getElementById("splashScreen");
+  if (!splash) return;
+  const dismiss = () => {
+    splash.classList.add("is-hidden");
+    window.setTimeout(() => splash.remove(), 650);
+  };
+  // Exibe a abertura por um breve período para apresentar a marca e a saudação.
+  window.setTimeout(dismiss, 2600);
+})();
+</script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
