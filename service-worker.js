@@ -1,4 +1,4 @@
-const CACHE_NAME = "cabo-viagens-premium-daily-v3";
+const CACHE_NAME = "cabo-viagens-auto-theme-v4";
 
 const FILES_TO_CACHE = [
   "/",

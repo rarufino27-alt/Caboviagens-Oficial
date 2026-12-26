@@ -1,35 +1,30 @@
-
-/* CABO VIAGENS — alternância de tema */
+/* CABO VIAGENS — tema automático por horário local do dispositivo
+   Claro: 05:30 até antes de 17:30
+   Escuro: 17:30 até antes de 05:30
+*/
 (() => {
   const root = document.documentElement;
-  const button = document.getElementById("themeToggle");
   const meta = document.getElementById("themeColorMeta");
-  if (!button) return;
 
-  const getSavedTheme = () => {
-    try { return localStorage.getItem("cabo-viagens-theme"); }
-    catch (_) { return null; }
+  const applyScheduledTheme = () => {
+    const now = new Date();
+    const minutes = now.getHours() * 60 + now.getMinutes();
+    const dayStart = 5 * 60 + 30;   // 05:30
+    const nightStart = 17 * 60 + 30; // 17:30
+    const isDay = minutes >= dayStart && minutes < nightStart;
+    const theme = isDay ? "light" : "dark";
+
+    root.setAttribute("data-theme", theme);
+    if (meta) meta.setAttribute("content", isDay ? "#F3F6FA" : "#0B111B");
   };
 
-  const applyTheme = (theme) => {
-    const isDark = theme === "dark";
-    root.setAttribute("data-theme", isDark ? "dark" : "light");
-    button.setAttribute("aria-pressed", String(isDark));
-    button.setAttribute("aria-label", isDark ? "Ativar modo claro" : "Ativar modo escuro");
-    button.title = isDark ? "Alternar para modo claro" : "Alternar para modo escuro";
-    button.innerHTML = isDark
-      ? '<i class="fa-solid fa-sun" aria-hidden="true"></i><span class="theme-toggle-label">Modo claro</span>'
-      : '<i class="fa-solid fa-moon" aria-hidden="true"></i><span class="theme-toggle-label">Modo escuro</span>';
-    if (meta) meta.setAttribute("content", isDark ? "#0B111B" : "#F3F8FC");
-  };
+  applyScheduledTheme();
+  // Reavalia periodicamente para atualizar o tema enquanto o app permanece aberto.
+  window.setInterval(applyScheduledTheme, 30 * 1000);
 
-  // CABO VIAGENS inicia sempre em modo claro, salvo preferência explícita anterior.
-  const saved = getSavedTheme();
-  applyTheme(saved === "dark" ? "dark" : "light");
-
-  button.addEventListener("click", () => {
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    applyTheme(next);
-    try { localStorage.setItem("cabo-viagens-theme", next); } catch (_) {}
+  // Reavalia também quando o usuário retorna ao aplicativo após deixá-lo em segundo plano.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) applyScheduledTheme();
   });
+  window.addEventListener("focus", applyScheduledTheme);
 })();
