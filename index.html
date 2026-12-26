@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>CABO VIAGENS | Mobilidade e Transporte</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07366D" id="themeColorMeta">
+<meta name="description" content="CABO VIAGENS. Consulte o valor e solicite sua viagem com praticidade e segurança.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
+<script src="core/datamanager.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/theme-modes.css">
+<link rel="stylesheet" href="css/animations.css">\n<link rel="stylesheet" href="css/vehicle-options.css">
+</head>
+
+<body>
+
+<!-- =====================================================
+     CABEÇALHO CABO VIAGENS
+===================================================== -->
+
+<header class="header">
+  <div class="header-inner">
+
+    <div class="brand-row">
+
+      <div class="brand">
+        <img class="brand-logo" src="icons/cabo-viagens-logo.png" alt="Logo Cabo Viagens">
+
+        <div>
+          <div class="brand-name">CABO</div>
+          <div class="brand-sub">VIAGENS • MOBILIDADE</div>
+        </div>
+      </div>
+
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Atendimento particular
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" type="button"
+        aria-label="Ativar modo escuro" aria-pressed="false" title="Alternar tema">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        <span class="theme-toggle-label">Modo escuro</span>
+      </button>
+
+    </div>
+
+    <div class="header-intro">
+      <h1>Para onde vamos?</h1>
+      <p>
+        Sua viagem com conforto, segurança e praticidade.
+        Informe seu trajeto e consulte o valor estimado.
+      </p>
+      <div class="header-accent"></div>
+    </div>
+
+  </div>
+</header>
+
+<!-- =====================================================
+     CONTEÚDO PRINCIPAL
+===================================================== -->
+
+<div class="app-container">
+
+  <div class="page-grid">
+
+    <!-- COLUNA PRINCIPAL -->
+
+    <main class="main-column">
+
+      <div class="section-heading">
+        <h2>Planeje sua viagem</h2>
+        <p>Escolha os locais de embarque e destino.</p>
+      </div>
+
+      <!-- ROTA -->
+
+      <div class="card route-card">
+
+        <div class="card-label">
+          <i class="fa-solid fa-route"></i>
+          Seu trajeto
+        </div>
+
+        <div class="timeline">
+
+          <div class="tl-line"></div>
+
+          <div class="tl-row origem" id="origemBtn">
+
+            <div class="tl-dot"></div>
+
+            <div class="tl-content">
+              <div class="tl-title">Local de partida</div>
+              <div class="tl-text placeholder" id="origemTexto">
+                Selecionar origem
+              </div>
+            </div>
+
+            <div class="tl-chev">›</div>
+
+          </div>
+
+          <div class="tl-row parada" id="paradaBtn" style="display:none">
+
+            <div class="tl-dot"></div>
+
+            <div class="tl-content">
+              <div class="tl-title">Parada intermediária</div>
+              <div class="tl-text placeholder" id="paradaTexto">
+                Selecionar parada
+              </div>
+            </div>
+
+            <div class="tl-chev">›</div>
+
+          </div>
+
+          <div class="tl-row destino" id="destinoBtn">
+
+            <div class="tl-dot"></div>
+
+            <div class="tl-content">
+              <div class="tl-title">Destino final</div>
+              <div class="tl-text placeholder" id="destinoTexto">
+                Selecionar destino
+              </div>
+            </div>
+
+            <div class="tl-chev">›</div>
+
+          </div>
+
+        </div>
+
+        <div class="add-parada" id="addParada">
+          <i class="fa-solid fa-circle-plus"></i>
+          Adicionar parada
+        </div>
+
+      </div>
+
+      <!-- VEÍCULO -->
+
+      <div class="card">
+
+        <div class="card-label">
+          <i class="fa-solid fa-car"></i>
+          Categoria da viagem
+        </div>
+
+        <div class="vehicle-options" role="group" aria-label="Escolha a capacidade do veículo">
+          <button type="button" class="vehicle-option active" data-multiplier="1" aria-pressed="true">
+            <span class="vehicle-option-icon"><i class="fa-solid fa-car-side"></i></span>
+            <span class="vehicle-option-info">
+              <strong>Executivo</strong>
+              <small>4 lugares • Tarifa original</small>
+            </span>
+            <i class="fa-solid fa-circle-check vehicle-option-check"></i>
+          </button>
+
+          <button type="button" class="vehicle-option" data-multiplier="1.5" aria-pressed="false">
+            <span class="vehicle-option-icon"><i class="fa-solid fa-van-shuttle"></i></span>
+            <span class="vehicle-option-info">
+              <strong>Família</strong>
+              <small>6 lugares • Acréscimo de 50%</small>
+            </span>
+            <i class="fa-regular fa-circle vehicle-option-check"></i>
+          </button>
+        </div>
+
+        <input type="hidden" id="tipoCarro" value="1">
+
+      </div>
+
+      <!-- ADICIONAIS -->
+
+      <div class="card">
+
+        <div class="card-label">
+          <i class="fa-solid fa-plus-circle"></i>
+          Serviços adicionais
+        </div>
+
+        <div class="addons">
+
+          <label class="field">
+
+            <span class="field-label">
+              <i class="fa-solid fa-cart-shopping"></i>
+              Feira
+            </span>
+
+            <select id="feira">
+              <option value="0">Nenhuma</option>
+              <option value="4.99">1 carrinho</option>
+              <option value="7.99">2 carrinhos</option>
+            </select>
+
+          </label>
+
+          <label class="field">
+
+            <span class="field-label">
+              <i class="fa-solid fa-paw"></i>
+              Animal
+            </span>
+
+            <select id="animal">
+              <option value="0">Nenhum</option>
+              <option value="4.99">Pequeno</option>
+              <option value="7.99">Médio</option>
+              <option value="11.99">Grande</option>
+            </select>
+
+          </label>
+
+          <label class="field">
+
+            <span class="field-label">
+              <i class="fa-regular fa-clock"></i>
+              Espera (min)
+            </span>
+
+            <input
+              type="number"
+              id="espera"
+              placeholder="0"
+              min="0"
+            >
+
+          </label>
+
+          <label class="field">
+
+            <span class="field-label">
+              <i class="fa-solid fa-umbrella-beach"></i>
+              Saída praia
+            </span>
+
+            <select id="saidaPraia">
+              <option value="0">Não</option>
+              <option value="9.99">Sim</option>
+            </select>
+
+          </label>
+
+        </div>
+
+      </div>
+
+      <!-- HORÁRIO -->
+
+      <div class="card">
+
+        <div class="card-label">
+          <i class="fa-regular fa-clock"></i>
+          Horário de embarque
+        </div>
+
+        <label class="field full">
+
+          <span class="field-label">
+            <i class="fa-regular fa-calendar"></i>
+            Horário previsto
+          </span>
+
+          <input type="time" id="embarque">
+
+        </label>
+
+      </div>
+
+    </main>
+
+    <!-- COLUNA LATERAL -->
+
+    <aside class="side-column">
+
+      <!-- VALOR -->
+
+      <div class="card value-card">
+
+        <div class="value-label">
+          Valor estimado da viagem
+        </div>
+
+        <div class="value-amount" id="previewTotal">
+          R$ 0,00
+        </div>
+
+        <div class="value-note">
+          O valor será atualizado conforme suas escolhas.
+        </div>
+
+      </div>
+
+      <!-- PAGAMENTO -->
+
+      <div class="card">
+
+        <div class="card-label">
+          <i class="fa-solid fa-wallet"></i>
+          Forma de pagamento
+        </div>
+
+        <div class="pay-grid">
+
+          <div class="pay ativo" data="dinheiro">
+            <div class="pay-icon">
+              <i class="fa-solid fa-money-bill-wave"></i>
+            </div>
+            <div class="pay-name">Dinheiro</div>
+          </div>
+
+          <div class="pay" data="pix">
+            <div class="pay-icon">
+              <i class="fa-brands fa-pix"></i>
+            </div>
+            <div class="pay-name">PIX</div>
+          </div>
+
+          <div class="pay" data="credito">
+            <div class="pay-icon">
+              <i class="fa-regular fa-credit-card"></i>
+            </div>
+            <div class="pay-name">Crédito</div>
+          </div>
+
+          <div class="pay" data="debito">
+            <div class="pay-icon">
+              <i class="fa-solid fa-credit-card"></i>
+            </div>
+            <div class="pay-name">Débito</div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="footer">
+        <strong>CABO VIAGENS</strong>
+        <div style="margin-top:7px">
+          Sua viagem com conforto e segurança
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+</div>
+
+<!-- =====================================================
+     BOTÃO FIXO
+===================================================== -->
+
+<div class="cta-box">
+
+  <div class="cta-inner">
+
+    <button class="cta-btn" id="btnContinuar">
+
+      <span class="wa">
+        <i class="fa-brands fa-whatsapp"></i>
+      </span>
+
+      <span>Solicitar viagem</span>
+
+      <i class="fa-solid fa-arrow-right"></i>
+
+    </button>
+
+  </div>
+
+</div>
+
+<!-- =====================================================
+     MODAL DE LOCAIS
+===================================================== -->
+
+<div class="modal" id="modal">
+
+  <div class="modal-content">
+
+    <div class="modal-handle"></div>
+
+    <h3 class="modal-title">Selecione um local</h3>
+
+    <input
+      type="text"
+      id="busca"
+      placeholder="Buscar local..."
+      autocomplete="off"
+    >
+
+    <div class="lista" id="lista"></div>
+
+  </div>
+
+</div>
+
+<!-- =====================================================
+     LÓGICA ORIGINAL DA CALCULADORA
+     Mantidos DataManager, tarifas, adicionais,
+     regras de cálculo e integração WhatsApp.
+===================================================== -->
+
+<script>
+
+const origemBtn = document.getElementById("origemBtn");
+const destinoBtn = document.getElementById("destinoBtn");
+const paradaBtn = document.getElementById("paradaBtn");
+const addParada = document.getElementById("addParada");
+const origemTexto = document.getElementById("origemTexto");
+const destinoTexto = document.getElementById("destinoTexto");
+const paradaTexto = document.getElementById("paradaTexto");
+const lista = document.getElementById("lista");
+const busca = document.getElementById("busca");
+const modal = document.getElementById("modal");
+const previewTotal = document.getElementById("previewTotal");
+const feira = document.getElementById("feira");
+const animal = document.getElementById("animal");
+const espera = document.getElementById("espera");
+const saidaPraia = document.getElementById("saidaPraia");
+const embarque = document.getElementById("embarque");
+const tipoCarro = document.getElementById("tipoCarro");
+
+document.querySelectorAll(".vehicle-option").forEach((opcao)=>{
+  opcao.addEventListener("click",()=>{
+    tipoCarro.value = opcao.dataset.multiplier;
+    document.querySelectorAll(".vehicle-option").forEach((item)=>{
+      const ativo = item === opcao;
+      item.classList.toggle("active",ativo);
+      item.setAttribute("aria-pressed",String(ativo));
+      const icone = item.querySelector(".vehicle-option-check");
+      icone.className = ativo
+        ? "fa-solid fa-circle-check vehicle-option-check"
+        : "fa-regular fa-circle vehicle-option-check";
+    });
+    calcular();
+  });
+});
+
+let origem = null;
+let destino = null;
+let parada = null;
+let modo = null;
+let pagamento = "dinheiro";
+let listaAtual = [];
+
+(async()=>{
+  await DataManager.carregar();
+})();
+
+function abrirModal(tipo){
+
+  modo = tipo;
+  busca.value = "";
+
+  let dados = [];
+
+  if(tipo === "origem"){
+    dados = DataManager.listarOrigens();
+  }
+
+  if(tipo === "parada"){
+
+    if(!origem) return alert("Selecione origem");
+
+    dados = DataManager.listarDestinos(origem);
+
+  }
+
+  if(tipo === "destino"){
+
+    if(!origem) return alert("Selecione origem");
+
+    dados = parada
+      ? DataManager.listarDestinos(parada)
+      : DataManager.listarDestinos(origem);
+
+  }
+
+  listaAtual = dados;
+
+  renderLista(dados);
+
+  modal.style.display = "flex";
+
+}
+
+function renderLista(arr){
+
+  lista.innerHTML = "";
+
+  arr.forEach(item=>{
+
+    const div = document.createElement("div");
+
+    div.innerText = item;
+
+    div.onclick = ()=>{
+
+      selecionar(item);
+
+      modal.style.display = "none";
+
+    };
+
+    lista.appendChild(div);
+
+  });
+
+}
+
+modal.addEventListener("click",(e)=>{
+
+  if(e.target === modal){
+    modal.style.display = "none";
+  }
+
+});
+
+busca.addEventListener("input",()=>{
+
+  const t = busca.value.toLowerCase();
+
+  renderLista(
+    listaAtual.filter(i=>i.toLowerCase().includes(t))
+  );
+
+});
+
+function selecionar(valor){
+
+  if(modo === "origem"){
+
+    origem = valor;
+    parada = null;
+    destino = null;
+
+    origemTexto.innerText = valor;
+    origemTexto.classList.remove("placeholder");
+
+    destinoTexto.innerText = "Selecionar destino";
+    destinoTexto.classList.add("placeholder");
+
+    paradaBtn.style.display = "none";
+
+  }
+
+  if(modo === "parada"){
+
+    parada = valor;
+    destino = null;
+
+    paradaTexto.innerText = valor;
+    paradaTexto.classList.remove("placeholder");
+
+  }
+
+  if(modo === "destino"){
+
+    destino = valor;
+
+    destinoTexto.innerText = valor;
+    destinoTexto.classList.remove("placeholder");
+
+  }
+
+  calcular();
+
+}
+
+origemBtn.onclick = ()=>abrirModal("origem");
+
+destinoBtn.onclick = ()=>abrirModal("destino");
+
+paradaBtn.onclick = ()=>abrirModal("parada");
+
+addParada.onclick = ()=>{
+
+  if(!origem) return alert("Selecione origem");
+
+  paradaBtn.style.display = "flex";
+
+  addParada.classList.add("hide");
+
+};
+
+document.querySelectorAll(".pay").forEach(p=>{
+
+  p.onclick = ()=>{
+
+    document.querySelectorAll(".pay").forEach(x=>{
+      x.classList.remove("ativo");
+    });
+
+    p.classList.add("ativo");
+
+    pagamento = p.getAttribute("data");
+
+    calcular();
+
+  };
+
+});
+
+["feira","animal","espera","saidaPraia","embarque"].forEach(id=>{
+
+  const el = document.getElementById(id);
+
+  el.addEventListener("change",calcular);
+
+  el.addEventListener("input",calcular);
+
+});
+
+function calcular(){
+
+  if(!origem || !destino){
+
+    previewTotal.innerText = "R$ 0,00";
+
+    return;
+
+  }
+
+  let base = !parada
+    ? DataManager.buscarValor(origem,destino)||0
+    : (DataManager.buscarValor(origem,parada)||0) +
+      (DataManager.buscarValor(parada,destino)||0);
+
+  let taxas =
+    Number(feira.value||0) +
+    Number(animal.value||0) +
+    Number(saidaPraia.value||0);
+
+  const esperaVal = Number(espera.value||0);
+
+  if(esperaVal > 5){
+
+    taxas += 3 + ((esperaVal-5)*0.6);
+
+  }
+
+  if(embarque.value){
+
+    const [h,m] = embarque.value.split(":").map(Number);
+
+    const min = h*60 + m;
+
+    if(min >= 1350 || min < 300){
+
+      taxas += base <= 24.99 ? 5 : base * 0.35;
+
+    }
+
+  }
+
+  const multiplicadorVeiculo = Number(tipoCarro.value||1);
+  const tarifaVeiculo = base * multiplicadorVeiculo;
+  let total = tarifaVeiculo + taxas;
+
+  if(pagamento === "credito") total /= 0.95;
+
+  if(pagamento === "debito") total /= 0.98;
+
+  previewTotal.innerText = "R$ " + total.toFixed(2);
+
+  previewTotal.classList.remove("pulse");
+
+  void previewTotal.offsetWidth;
+
+  previewTotal.classList.add("pulse");
+
+}
+
+document.getElementById("btnContinuar").onclick = ()=>{
+
+  if(!origem || !destino){
+
+    return alert("Selecione origem e destino");
+
+  }
+
+  let base = !parada
+    ? DataManager.buscarValor(origem,destino)||0
+    : (DataManager.buscarValor(origem,parada)||0) +
+      (DataManager.buscarValor(parada,destino)||0);
+
+  let taxas = 0;
+  let detalhes = "";
+
+  const feiraVal = Number(feira.value||0);
+  const animalVal = Number(animal.value||0);
+  const praiaVal = Number(saidaPraia.value||0);
+  const esperaVal = Number(espera.value||0);
+
+  if(feiraVal > 0){
+
+    taxas += feiraVal;
+
+    detalhes += `🛒 Feira: R$ ${feiraVal.toFixed(2)}\n`;
+
+  }
+
+  if(animalVal > 0){
+
+    taxas += animalVal;
+
+    detalhes += `🐶 Animal: R$ ${animalVal.toFixed(2)}\n`;
+
+  }
+
+  if(praiaVal > 0){
+
+    taxas += praiaVal;
+
+    detalhes += `⛱️ Praia: R$ ${praiaVal.toFixed(2)}\n`;
+
+  }
+
+  if(esperaVal > 5){
+
+    const esperaCalc = 3 + ((esperaVal-5)*0.6);
+
+    taxas += esperaCalc;
+
+    detalhes += `⏱️ Espera: R$ ${esperaCalc.toFixed(2)}\n`;
+
+  }
+
+  if(embarque.value){
+
+    const [h,m] = embarque.value.split(":").map(Number);
+
+    const min = h*60+m;
+
+    if(min >= 1350 || min < 300){
+
+      const adicional = base <= 24.99 ? 5 : base*0.35;
+
+      taxas += adicional;
+
+      detalhes += `🌙 Noturno: R$ ${adicional.toFixed(2)}\n`;
+
+    }
+
+  }
+
+  const multiplicadorVeiculo = Number(tipoCarro.value||1);
+  const tarifaVeiculo = base * multiplicadorVeiculo;
+  if(multiplicadorVeiculo > 1){
+    detalhes += `🚐 Veículo de 6 lugares (+50%): R$ ${(tarifaVeiculo-base).toFixed(2)}\n`;
+  }
+  let total = tarifaVeiculo + taxas;
+
+  if(pagamento === "credito") total /= 0.95;
+
+  if(pagamento === "debito") total /= 0.98;
+
+  let msg = `🚖 *CABO VIAGENS - Solicitação de Viagem*\n\n`;
+
+  msg += `📍 Origem:\n${origem}\n\n`;
+
+  if(parada){
+
+    msg += `🛑 Parada:\n${parada}\n\n`;
+
+  }
+
+  msg += `🏁 Destino:\n${destino}\n\n`;
+
+  msg += `🚘 Veículo: ${multiplicadorVeiculo > 1 ? "6 lugares" : "4 lugares"}\n`;
+  msg += `💰 Subtotal da tarifa: R$ ${tarifaVeiculo.toFixed(2)}\n\n`;
+
+  msg += `──────────────\n📋 *Detalhes*\n`;
+
+  msg += detalhes || "Sem adicionais\n";
+
+  msg += `\n💸 Taxas: R$ ${taxas.toFixed(2)}\n`;
+
+  msg += `──────────────\n💳 Pagamento: ${pagamento.toUpperCase()}\n\n`;
+
+  msg += `💰 *Total: R$ ${total.toFixed(2)}*`;
+
+  window.open(
+    `https://wa.me/5581989823239?text=${encodeURIComponent(msg)}`
+  );
+
+};
+
+</script>
+
+<script src="js/theme-toggle.js" defer></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(err =>
+      console.warn("Service worker não registrado:", err)
+    );
+  });
+}
+</script>
+</body>
+</html>
