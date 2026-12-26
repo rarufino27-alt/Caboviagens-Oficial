@@ -827,12 +827,11 @@ document.getElementById("btnContinuar").onclick = ()=>{
 
   // Abre diretamente o WhatsApp; o dispositivo escolhe o app disponível/configurado.
   const texto = encodeURIComponent(msg);
-  const urlWhatsApp = `https://wa.me/${numeroAtendimento}?text=${texto}`;
+  const urlWhatsApp = `https://wa.me/?text=${texto}`;
   window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
 
 };
 
-const numeroAtendimento = "5581989823239";
 </script>
 
 <script src="js/theme-toggle.js" defer></script>

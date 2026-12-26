@@ -20,7 +20,7 @@ Versão adaptada da calculadora original para a identidade visual CABO VIAGENS.
 ## Observações importantes
 - Os arquivos JSON de tarifas em `data/` foram preservados.
 - A lógica de cálculo e seleção de viagem foi preservada.
-- O número de WhatsApp configurado no código original foi mantido: `5581989823239`. Confirme se esse é o número oficial de atendimento do CABO VIAGENS antes de divulgar o site.
+- O número de WhatsApp configurado no código original foi mantido: `O passageiro escolhe o contato diretamente no WhatsApp.`. Confirme se esse é o número oficial de atendimento do CABO VIAGENS antes de divulgar o site.
 - A versão PWA usa `manifest.json` e `service-worker.js`.
 
 ## Estrutura
