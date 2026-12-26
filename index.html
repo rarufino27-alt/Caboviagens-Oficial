@@ -796,12 +796,14 @@ document.getElementById("btnContinuar").onclick = ()=>{
 
   msg += `💰 *Total: R$ ${total.toFixed(2)}*`;
 
-  window.open(
-    `https://wa.me/5581989823239?text=${encodeURIComponent(msg)}`
-  );
+  // Abre diretamente o WhatsApp; o dispositivo escolhe o app disponível/configurado.
+  const texto = encodeURIComponent(msg);
+  const urlWhatsApp = `https://wa.me/${numeroAtendimento}?text=${texto}`;
+  window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
 
 };
 
+const numeroAtendimento = "5581989823239";
 </script>
 
 <script src="js/theme-toggle.js" defer></script>
