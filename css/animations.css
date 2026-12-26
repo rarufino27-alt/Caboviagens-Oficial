@@ -29,3 +29,33 @@
     transition-duration:.01ms !important;
   }
 }
+
+
+/* CABO VIAGENS — microanimações premium do dia a dia */
+@keyframes cvSoftGlow {
+  0%,100% { box-shadow:var(--shadow,0 8px 24px rgba(0,0,0,.08)); }
+  50% { box-shadow:0 12px 32px rgba(8,120,209,.12),0 0 0 1px rgba(8,191,174,.08); }
+}
+@keyframes cvShimmer {
+  0% { background-position:-180% 0; }
+  100% { background-position:180% 0; }
+}
+@keyframes cvFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-3px); }
+}
+.header { animation:felmorFadeUp .65s ease both; }
+.value-card { animation:felmorFadeUp .6s .08s ease both; }
+.card { will-change:transform; }
+.card:hover { transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease; }
+.pay.ativo,.vehicle.ativo { animation:cvSoftGlow 3.2s ease-in-out infinite; }
+.status-dot { animation:cvFloat 2.8s ease-in-out infinite; }
+.cta-btn { position:relative;overflow:hidden; }
+.cta-btn::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.24) 48%,transparent 70%);
+  background-size:220% 100%;animation:cvShimmer 5.5s ease-in-out infinite;
+}
+@media(prefers-reduced-motion:reduce) {
+  .pay.ativo,.vehicle.ativo,.status-dot,.cta-btn::after { animation:none!important; }
+}

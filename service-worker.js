@@ -1,4 +1,4 @@
-const CACHE_NAME = "cabo-viagens-v2";
+const CACHE_NAME = "cabo-viagens-premium-daily-v3";
 
 const FILES_TO_CACHE = [
   "/",
@@ -12,7 +12,11 @@ const FILES_TO_CACHE = [
   "/core/global.js",
   "/core/datamanager.js",
   "/js/calculo.js",
-  "/manifest.json"
+  "/manifest.json",
+  "/css/theme-modes.css",
+  "/css/animations.css",
+  "/icons/splash-noite.jpg",
+  "/icons/splash-dia.jpg"
 ];
 
 self.addEventListener("install", event => {

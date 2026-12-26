@@ -34,6 +34,60 @@
   @keyframes splash-loading{0%{transform:translateX(-110%)}100%{transform:translateX(350%)}}
   @keyframes splash-logo-in{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
   @media(prefers-reduced-motion:reduce){.splash-screen,.splash-logo{animation:none;transition:none}.splash-loader span{animation:none;width:100%}}
+
+  /* CABO VIAGENS — abertura premium adaptada ao tema */
+  .splash-screen{
+    isolation:isolate;overflow:hidden;padding:24px;
+    background:#06172b;
+    transition:background .45s ease,opacity .55s ease,visibility .55s ease;
+  }
+  .splash-screen::before{
+    content:"";position:absolute;inset:0;z-index:-2;
+    background-image:linear-gradient(180deg,rgba(3,19,39,.12),rgba(3,19,39,.78)),url("icons/splash-dia.jpg");
+    background-position:center;background-size:cover;transform:scale(1.025);
+    animation:splash-landscape-drift 14s ease-in-out infinite alternate;
+  }
+  .splash-screen::after{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.04),transparent 56%),
+      linear-gradient(90deg,rgba(3,20,40,.18),transparent 30%,transparent 70%,rgba(3,20,40,.18));
+  }
+  :root[data-theme="dark"] .splash-screen::before{
+    background-image:linear-gradient(180deg,rgba(1,10,25,.18),rgba(1,10,25,.78)),url("icons/splash-noite.jpg");
+  }
+  .splash-content{
+    position:relative;width:min(100%,470px);padding:clamp(24px,5vw,42px) 24px 28px;
+    border:1px solid rgba(230,190,104,.48);border-radius:28px;
+    background:linear-gradient(155deg,rgba(5,28,52,.72),rgba(4,20,39,.48));
+    box-shadow:0 24px 70px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.14);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    animation:splash-panel-in .9s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .splash-logo{
+    width:min(68vw,290px);max-height:34vh;
+    filter:drop-shadow(0 12px 24px rgba(0,0,0,.38));
+    animation:splash-logo-in 1s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .splash-greeting{margin-top:22px;color:#72e1d4;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+  .splash-title{color:#fff;font-size:clamp(25px,6vw,34px);letter-spacing:.09em;text-shadow:0 3px 18px rgba(0,0,0,.55)}
+  .splash-message{color:#f3f6fb;max-width:350px;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+  .splash-loader{height:5px;background:rgba(255,255,255,.25);box-shadow:0 0 18px rgba(8,191,174,.18)}
+  .splash-loader span{background:linear-gradient(90deg,#0878d1,#08bfae,#e7c36d);box-shadow:0 0 14px rgba(8,191,174,.55)}
+  .splash-loading-text{color:#e5d7b6}
+  :root[data-theme="light"] .splash-screen::before{
+    background-image:linear-gradient(180deg,rgba(3,35,68,.04),rgba(3,35,68,.58)),url("icons/splash-dia.jpg");
+  }
+  :root[data-theme="light"] .splash-content{
+    background:linear-gradient(155deg,rgba(5,43,76,.72),rgba(4,31,58,.54));
+    border-color:rgba(255,226,160,.65);
+  }
+  @keyframes splash-landscape-drift{from{transform:scale(1.025) translateY(0)}to{transform:scale(1.075) translateY(-5px)}}
+  @keyframes splash-panel-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @media(max-width:520px){
+    .splash-screen{padding:16px}
+    .splash-content{padding:25px 18px 24px;border-radius:23px}
+    .splash-logo{width:min(70vw,260px)}
+  }
 </style>
 
 </head>
@@ -44,11 +98,11 @@
 <div class="splash-screen" id="splashScreen" role="status" aria-live="polite" aria-label="Carregando Cabo Viagens">
   <div class="splash-content">
     <img class="splash-logo" src="icons/cabo-viagens-logo.png" alt="CABO VIAGENS — mobilidade e transporte">
-    <p class="splash-greeting">Olá! Seja bem-vindo.</p>
+    <p class="splash-greeting">Sua jornada começa aqui</p>
     <h1 class="splash-title">CABO VIAGENS</h1>
-    <p class="splash-message">Seu caminho começa aqui.<br>Conforto, segurança e praticidade para chegar ao seu destino.</p>
+    <p class="splash-message">Mobilidade, conforto e segurança no Cabo e região. Conte com a gente para chegar bem ao seu destino.</p>
     <div class="splash-loader" aria-hidden="true"><span></span></div>
-    <p class="splash-loading-text">Preparando sua experiência...</p>
+    <p class="splash-loading-text">Conectando você ao seu próximo destino...</p>
   </div>
 </div>
 
@@ -844,7 +898,7 @@ document.getElementById("btnContinuar").onclick = ()=>{
     window.setTimeout(() => splash.remove(), 650);
   };
   // Exibe a abertura por um breve período para apresentar a marca e a saudação.
-  window.setTimeout(dismiss, 2600);
+  window.setTimeout(dismiss, 3900);
 })();
 </script>
 <script>
